@@ -1,0 +1,11 @@
+import express from "express";
+import { requireAuth,requireAdmin } from "../middleware/auth.js";
+import { reportByCategory,reportByStatus,reportByPriority,monthlyReports,ReportsByArea } from "../controllers/analytics-controller.js";
+const router=express.Router();
+router.use(requireAuth,requireAdmin);
+router.get('/category',reportByCategory);
+router.get('/status',reportByStatus);
+router.get('/priority',reportByPriority);
+router.get('/monthly',monthlyReports);
+router.get('/area',ReportsByArea);
+export default router;
